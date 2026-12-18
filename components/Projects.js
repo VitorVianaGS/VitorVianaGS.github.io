@@ -8,7 +8,18 @@ function Projects() {
       tecnologias: "TypeScript · Node.js · PostgreSQL (Neon) · Vercel",
       repositorio: "https://github.com/EnfermagemFlow/Ponto-Vital",
       demo: "https://pontovital.vercel.app/"
+    },
+
+    {
+      numero: "02",
+      titulo: "Vovô Tech",
+      descricao: "Portal de proteção digital para idosos com 10 tópicos interativos contra golpes, quizzes com áudio e acessibilidade.",
+      imagem: "./images/projetos/vovo-tech.png",
+      tecnologias: "React · TypeScript · Vite · Vercel",
+      repositorio: "https://github.com/VitorVianaGS/Projeto-Vov-Tech",
+      demo: "https://projeto-vovo-tech.vercel.app/"
     }
+
   ];
 
   const slots = [0, 1, 2];
