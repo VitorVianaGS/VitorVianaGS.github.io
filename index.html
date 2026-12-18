@@ -28,20 +28,20 @@
         @layer theme {
         :root {
             color-scheme: light;
-            --bg-color: #f6f6f6;
-            --surface-color: rgba(255, 255, 255, 0.94);
-            --card-color: #ffffff;
-            --inner-card-color: #efefef;
-            --section-alt-color: #e9e9e9;
-            --surface-border: rgba(0, 0, 0, 0.12);
+            --bg-color: #d9d9d9;
+            --surface-color: rgba(226, 226, 226, 0.94);
+            --card-color: #e6e6e6;
+            --inner-card-color: #cfcfcf;
+            --section-alt-color: #c7c7c7;
+            --surface-border: rgba(0, 0, 0, 0.22);
             --primary-color: #c8102e;
-            --primary-hover: #a30d25;
-            --text-main: #111111;
-            --text-muted: #5f5f5f;
-            --shadow-color: rgba(0, 0, 0, 0.08);
-            --page-glow-a: rgba(200, 16, 46, 0.08);
-            --page-glow-b: rgba(200, 16, 46, 0.04);
-            --section-wash: rgba(200, 16, 46, 0.025);
+            --primary-hover: #9e0b22;
+            --text-main: #0f0f0f;
+            --text-muted: #3a3a3a;
+            --shadow-color: rgba(0, 0, 0, 0.14);
+            --page-glow-a: rgba(200, 16, 46, 0.09);
+            --page-glow-b: rgba(0, 0, 0, 0.07);
+            --section-wash: rgba(0, 0, 0, 0.045);
         }
 
         html[data-theme="dark"] {
@@ -60,6 +60,18 @@
             --page-glow-a: rgba(225, 29, 46, 0.12);
             --page-glow-b: rgba(225, 29, 46, 0.05);
             --section-wash: rgba(225, 29, 46, 0.035);
+        }
+        html[data-theme="light"] .btn-outline {
+        border-color: #262626;
+        color: #0f0f0f;
+        }
+        html[data-theme="light"] .btn-outline:hover {
+            background-color: #171717;
+            border-color: #c8102e;
+            color: #ffffff;
+        }
+        html[data-theme="light"] .nav-link:hover {
+            color: #c8102e !important;
         }
     }
 
@@ -105,10 +117,26 @@
         .section-title {
             @apply text-3xl md:text-4xl font-bold mb-10 text-left bg-clip-text text-transparent bg-gradient-to-r from-[var(--text-main)] to-[var(--primary-color)];
         }
-        .nav-link {
-            @apply text-sm text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer;
+        header nav .nav-link {
+            font-size: 18px !important;
+            line-height: 1.2 !important;
+            text-transform: none !important;
+        }
+        header .container > button:first-child {
+            font-size: 28px !important;
+            line-height: 1.1 !important;
+            text-transform: none !important;
         }
     }
+
+        #hero .hero-name-tag {
+        margin: 0.75rem 0 1.1rem 0.75rem !important;
+        }
+
+        #hero .hero-name-tag + h1,
+        #hero .hero-name-tag ~ * {
+            margin-top: 0.25rem;
+        }
 
     @layer utilities {
         .bg-glow {
