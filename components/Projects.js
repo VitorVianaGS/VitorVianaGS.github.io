@@ -17,7 +17,7 @@ function Projects() {
       imagem: "./images/projetos/vovo-tech.png",
       tecnologias: "React · TypeScript · Vite · Vercel",
       repositorio: "https://github.com/VitorVianaGS/Projeto-Vov-Tech",
-      demo: "https://projeto-vovo-tech.vercel.app/"
+      demo: "https://projeto-vov-tech-navy.vercel.app/"
     }
 
   ];
