@@ -1,0 +1,11 @@
+function Header() {
+  const [isScrolled, setIsScrolled] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [theme, setTheme] = React.useState(() => { try { return localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark"; } catch(e) { return "dark"; } });
+  const navItems = [{id:"sobre",label:"Sobre"},{id:"habilidades",label:"Habilidades"},{id:"projetos",label:"Projetos"},{id:"experiencia",label:"Currículo"},{id:"contato",label:"Contato"}];
+  React.useEffect(() => { const fn=()=>setIsScrolled(window.scrollY>24); window.addEventListener("scroll",fn,{passive:true}); fn(); return ()=>window.removeEventListener("scroll",fn); },[]);
+  React.useEffect(() => { document.documentElement.setAttribute("data-theme",theme); try { localStorage.setItem("portfolio-theme",theme); } catch(e) {} },[theme]);
+  const go=id=>{document.getElementById(id)?.scrollIntoView({behavior:"smooth"});setMobileMenuOpen(false);};
+  const links=<>{navItems.map(item=><button key={item.id} onClick={()=>go(item.id)} className="nav-link">{item.label}</button>)}</>;
+  return <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled?"glass-panel py-3":"bg-transparent py-5"}`}><div className="container mx-auto px-4 sm:px-6 flex justify-between items-center"><button onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} className="text-xl font-bold tracking-tight text-[var(--text-main)]">Vitor Viana<span className="text-[var(--primary-color)]">.</span></button><nav className="hidden lg:flex gap-7">{links}</nav><div className="hidden lg:flex items-center gap-3"><button onClick={()=>setTheme(t=>t==="light"?"dark":"light")} className="theme-toggle glass-panel w-10 h-10 rounded-full">{theme==="light"?"☾":"☼"}</button><button onClick={()=>go("contato")} className="btn-primary py-2.5 px-5 text-sm">Contato</button></div><div className="flex lg:hidden items-center gap-2"><button onClick={()=>setTheme(t=>t==="light"?"dark":"light")} className="theme-toggle glass-panel w-10 h-10 rounded-full">{theme==="light"?"☾":"☼"}</button><button onClick={()=>setMobileMenuOpen(v=>!v)} className="w-10 h-10">☰</button></div></div>{mobileMenuOpen&&<nav className="glass-panel mx-4 mt-3 p-4 flex flex-col gap-3 lg:hidden">{links}</nav>}</header>;
+}

@@ -1,0 +1,13 @@
+function Experience() {
+  const formacao = [
+    { t: "Bootcamp em Desenvolvimento Backend", o: "SoulCode", d: "Previsão de conclusão: 12/2026" },
+    { t: "Bootcamp em Análise de Dados", o: "Generation Brasil", d: "Previsão de conclusão: 01/2027" },
+    { t: "Tecnólogo em Análise e Desenvolvimento de Sistemas", o: "Uninter", d: "Em andamento (3º período) · Previsão de conclusão: 12/2027" }
+  ];
+  const exp = [
+    { t: "Analista de Dados", o: "Generation Brasil", d: "10/2026 – Atualmente", p: ["Coleta, organização e tratamento de dados para análise.", "Desenvolvimento de dashboards, relatórios e KPIs.", "Consultas e análises com SQL e Python.", "Identificação de padrões e oportunidades de melhoria."] },
+    { t: "Operador de Empilhadeira", o: "Bauducco", d: "10/2024 – 10/2026", p: ["Movimentação, armazenagem e organização de materiais.", "Registro e conferência de estoque em sistemas de controle e rastreabilidade.", "Apoio às equipes de logística e produção."] },
+    { t: "Proprietário / Gestor", o: "Pizzaria (negócio próprio)", d: "10/2022 – 10/2024", p: ["Gestão financeira, fluxo de caixa, compras e fornecedores.", "Controle de estoque e precificação com base em custos e margem de lucro.", "Decisões orientadas por indicadores de vendas e demanda."] }
+  ];
+  return <section id="experiencia" className="py-24 relative bg-[var(--bg-color)]"><div className="container mx-auto px-6"><div className="grid md:grid-cols-2 gap-8"><div className="space-y-8"><div><h2 className="section-title">Currículo</h2><div className="glass-panel p-7"><div className="icon-file-user text-4xl text-[var(--primary-color)] mb-4"></div><h3 className="text-xl font-bold mb-2">Currículo em PDF</h3><p className="text-sm text-[var(--text-muted)] mb-5">Baixe ou visualize meu currículo atualizado em PDF.</p><a className="btn-primary inline-flex" href="curriculo/vitor-viana-curriculo.pdf" target="_blank" rel="noopener noreferrer" download="Vitor-Viana-Curriculo.pdf">Baixar currículo (PDF)</a></div></div><div><h2 className="section-title">Formação</h2><div className="glass-panel p-7 space-y-5">{formacao.map(f=><div key={f.t}><h3 className="font-bold">{f.t}</h3><p className="text-sm text-[var(--primary-color)]">{f.o}</p><p className="text-sm text-[var(--text-muted)]">{f.d}</p></div>)}</div></div></div><div><h2 className="section-title">Experiência profissional</h2><div className="glass-panel p-7 space-y-7">{exp.map(e=><div key={e.t}><h3 className="font-bold">{e.t}</h3><p className="text-sm text-[var(--primary-color)]">{e.o} · {e.d}</p><ul className="mt-3 space-y-1 text-sm text-[var(--text-muted)]">{e.p.map(x=><li key={x}>• {x}</li>)}</ul></div>)}</div></div></div></div></section>;
+}
