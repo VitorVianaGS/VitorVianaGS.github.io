@@ -23,7 +23,7 @@ function Projects() {
       imagem: "./images/projetos/automacao-produtos.png",
       tecnologias: "Python · Playwright · Pandas",
       repositorio: "https://github.com/VitorVianaGS/automacoes_python",
-      demo: "https://drive.google.com/file/d/1zQvxxehXajLnm64hQwhwZ3UY82ynKZz7/view?usp=sharing"
+      demo: "https://youtu.be/l1BxorGlaxw"
     }
   ];
 
