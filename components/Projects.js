@@ -16,6 +16,14 @@ function Projects() {
       tecnologias: "React · TypeScript · Vite · Vercel",
       repositorio: "https://github.com/VitorVianaGS/Projeto-Vov-Tech",
       demo: "https://projeto-vov-tech-navy.vercel.app/"
+    },
+    {
+      titulo: "Automação de Cadastro",
+      descricao: "Automação web em lote a partir de planilhas CSV, migrada de pyautogui para Playwright para rodar de forma estável no Linux, Windows e Mac.",
+      imagem: "./images/projetos/automacao-produtos.png",
+      tecnologias: "Python · Playwright · Pandas",
+      repositorio: "https://github.com/VitorVianaGS/automacoes_python",
+      demo: "https://drive.google.com/file/d/1zQvxxehXajLnm64hQwhwZ3UY82ynKZz7/view?usp=sharing"
     }
   ];
 
@@ -41,7 +49,7 @@ function Projects() {
 
         <div
           ref={trackRef}
-          className="grid grid-flow-col auto-cols-[100%] md:auto-cols-[calc(50%-0.75rem)] lg:auto-cols-[calc(33.333%-1rem)] gap-6 overflow-x-auto snap-x snap-mandatory pb-2"
+          className="grid grid-flow-col auto-cols-[100%] md:auto-cols-[calc(50%-0.75rem)] lg:auto-cols-[calc(33.333%-1rem)] gap-6 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
           {projetos.map((p) => (
             <article key={p.titulo} className="glass-panel overflow-hidden flex flex-col snap-start">
